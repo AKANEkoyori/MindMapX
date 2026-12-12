@@ -10,7 +10,7 @@ name: release
 #
 # 配る形:
 #   Windows : ZIP（展開して MindMap.exe）
-#   macOS   : MindMap.app を ZIP にしたもの（Apple Silicon のみ。ditto で固めて属性と実行権限を保つ）
+#   macOS   : MindMap.app を ZIP にしたもの（Apple Silicon と Intel。ditto で固めて属性と実行権限を保つ）
 #   Linux   : tar.gz（ZIP だと実行権限が落ちるため）
 # どれも .NET のインストールが要らない自己完結の形。
 
@@ -36,6 +36,9 @@ jobs:
             rid: win-x64
           - os: macos-latest
             rid: osx-arm64
+          # Intel の Mac。Apple Silicon のマシンからそのまま作れる
+          - os: macos-latest
+            rid: osx-x64
           - os: ubuntu-latest
             rid: linux-x64
           # Raspberry Pi 4 / 5 など（64 ビット版の OS）。ネイティブ部品は NuGet にあるので実機は要らない
