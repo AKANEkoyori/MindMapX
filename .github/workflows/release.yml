@@ -1,5 +1,7 @@
 name: release
 
+# 元のリポジトリ: https://github.com/mitubuchi/MindMapX
+#
 # 配布物を作って、GitHub の Releases に置く。
 #
 # 手順（この順番で行う）:
