@@ -74,7 +74,8 @@ jobs:
         run: |
           gh release download "$TAG" -R "${{ github.repository }}" -p "MindMap-plugins-*.zip" -D plugins-zip
           mkdir -p out/MindMap/plugins
-          unzip -q plugins-zip/*.zip -d out/MindMap/plugins
+          # Windows のマシンの bash には unzip が無いので、どの OS にもある Python で展開する
+          python3 -m zipfile -e plugins-zip/*.zip out/MindMap/plugins 2>/dev/null || python -m zipfile -e plugins-zip/*.zip out/MindMap/plugins
           ls -R out/MindMap/plugins | head -40
 
       - name: Package (Windows)
